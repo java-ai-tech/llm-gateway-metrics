@@ -1,0 +1,34 @@
+spring.application.name: llm-gateway-metrics
+
+llm:
+  gateway:
+    timing:
+      enabled: true
+      route-id-prefixes:
+        - llm
+      path-patterns:
+        - /v1/chat/completions
+        - /v1/completions
+        - /v1/responses
+        - /**/v1/chat/completions
+        - /**/v1/completions
+        - /**/v1/responses
+      header-names:
+        request-id: X-Request-Id
+        model: X-LLM-Model
+        tenant: X-Tenant-Id
+      metrics:
+        enabled: true
+        meter-prefix: llm.gateway
+        include-model-tag: true
+        include-tenant-tag: false
+      logging:
+        enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
